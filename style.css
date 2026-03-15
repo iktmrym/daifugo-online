@@ -1,0 +1,503 @@
+/* style.css - 大富豪 Online P2P - Premium Edition */
+/* ===== Variables & Reset ===== */
+:root {
+    --bg-primary: #0a0618;
+    --bg-secondary: #0f0a28;
+    --bg-card: rgba(20, 15, 35, 0.85);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --accent: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.5);
+    --accent-secondary: #f43f5e;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --radius: 20px;
+    --radius-sm: 10px;
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    --transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    perspective: 1200px; /* 3D効果用 */
+}
+
+/* 動的背景エフェクト */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at center, #1e1b4b 0%, transparent 70%);
+    z-index: -1;
+    animation: bgRotate 30s linear infinite;
+    opacity: 0.4;
+}
+
+@keyframes bgRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== Glassmorphism & UI Components ===== */
+.glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.glass-panel.interactive:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* プレミアムボタン */
+.btn {
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn-primary:not(:disabled):hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px var(--accent-glow);
+}
+
+.btn-action {
+    background: var(--success);
+    color: white;
+}
+
+.btn-action:not(:disabled):hover {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn.disabled, .btn:disabled {
+    background: rgba(255,255,255,0.1) !important;
+    color: rgba(255,255,255,0.3) !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+}
+
+/* ===== Layout & Screens ===== */
+.app-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.screen { display: none; }
+.screen.active { display: block; animation: screenIn 0.6s var(--transition); }
+
+@keyframes screenIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Title Screen Premium ===== */
+.title-hero-section {
+    padding: 6rem 1rem 4rem;
+    text-align: center;
+}
+
+.game-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.6em;
+    opacity: 0.8;
+}
+
+.floating-cards-bg {
+    filter: blur(1px);
+}
+
+.float-card {
+    transition: transform 5s ease-in-out;
+}
+
+/* ===== Turn Timeline & Status ===== */
+.turn-timeline {
+    margin-bottom: 1.5rem;
+    padding: 0.8rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: sticky;
+    top: 1rem;
+    z-index: 50;
+}
+
+.timeline-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    transition: var(--transition);
+    opacity: 0.4;
+    position: relative;
+}
+
+.timeline-player.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.timeline-player.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; width: 6px; height: 6px;
+    background: var(--warning);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--warning);
+}
+
+.timeline-player .avatar {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.timeline-player.active .avatar {
+    border: 2px solid var(--warning);
+}
+
+/* ===== Premium Playing Cards (Fan Style) ===== */
+.hand-cards {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 180px;
+    position: relative;
+    padding-bottom: 20px;
+    width: 100%;
+}
+
+.playing-card {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,0,0,0.1);
+    transform-origin: bottom center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.3s ease, border-color 0.2s ease, top 0.3s ease;
+}
+
+/* ホバー・選択時の強調 */
+.playing-card:hover {
+    z-index: 100 !important;
+    top: -20px;
+}
+
+.playing-card.selected {
+    top: -40px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 25px var(--accent-glow);
+}
+
+/* バリデーション: 出せないカードを出そうとした時の視覚的警告 */
+.playing-card.invalid-selection {
+    animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    border: 2px solid var(--danger);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, -40px, 0); }
+    20%, 80% { transform: translate3d(2px, -40px, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, -40px, 0); }
+    40%, 60% { transform: translate3d(4px, -40px, 0); }
+}
+
+/* カードのデザイン詳細 */
+.card-num { font-size: 1.4rem; font-weight: 900; }
+.card-suit { font-size: 0.9rem; }
+
+.card-monster-bg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    width: 80%;
+    height: 60%;
+    opacity: 0.2;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.card-back-inner {
+    width: 100%;
+    height: 100%;
+    border: 4px double rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.2);
+}
+
+.card-monster-name {
+    position: absolute;
+    bottom: 30px; left: 0; width: 100%;
+    text-align: center;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+}
+
+.suit-accent {
+    position: absolute;
+    top: 10px; right: 10px;
+    font-size: 1rem;
+    opacity: 0.3;
+}
+
+/* ランクごとの個性 */
+.playing-card.rank-3 { background: linear-gradient(to bottom, #f0fff0, #ffffff); }
+.playing-card.rank-13 { background: linear-gradient(to bottom, #fff8dc, #ffffff); border: 1px solid #ffd700; }
+.playing-card.rank-1 { background: linear-gradient(to bottom, #f0f8ff, #ffffff); border: 2px solid #87cefa; }
+.playing-card.rank-2 { 
+    background: linear-gradient(135deg, #fffaf0, #ffffff); 
+    border: 2px solid #ffaa00;
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.3);
+}
+.playing-card.rank-joker { 
+    background: linear-gradient(135deg, #2d004d, #000000); 
+    color: #ff00ff !important;
+    border: 2px solid #ff00ff;
+}
+.playing-card.rank-joker .card-monster-bg { opacity: 0.8; filter: drop-shadow(0 0 20px #ff00ff); }
+
+/* ===== Game Table & Field ===== */
+.game-table {
+    gap: 2rem;
+}
+
+.field-area {
+    background: radial-gradient(circle at center, rgba(124, 92, 255, 0.1) 0%, transparent 60%);
+    border-radius: 50%;
+    padding: 3rem;
+}
+
+.badge-bound { background: var(--accent); color: white; box-shadow: 0 0 15px var(--accent-glow); }
+.badge-rev { background: var(--danger); color: white; box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+
+/* 対戦相手パネルの改善 */
+.opponent-card {
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    min-width: 140px;
+}
+
+.opponent-card.active-turn {
+    background: rgba(245, 158, 11, 0.1);
+}
+
+/* ===== Toast & Notifications ===== */
+.toast-notification {
+    border: none;
+    backdrop-filter: blur(12px);
+    background: rgba(20, 20, 30, 0.9);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+/* ===== Special Effects Overlays ===== */
+.special-fx-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 80;
+    transition: opacity 1s ease;
+}
+
+.fx-revolution {
+    background: radial-gradient(circle at center, transparent 0%, rgba(139, 0, 0, 0.5) 100%);
+    animation: pulseFX 2s ease-in-out infinite;
+}
+
+.fx-jback {
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 139, 0.5) 100%);
+    animation: pulseFX 2s ease-in-out infinite;
+}
+
+@keyframes pulseFX {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+/* ===== Animations ===== */
+@keyframes turnGlow {
+    0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.6); }
+}
+
+/* ===== Device Specific Layouts ===== */
+
+/* PC版: ゆったりとしたカジノテーブル配置 */
+body.device-pc .game-table {
+    display: flex;
+    flex-direction: column;
+    height: 90vh;
+    justify-content: space-between;
+    padding: 2rem;
+}
+
+body.device-pc .opponents-area {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+body.device-pc .field-area {
+    margin: 2rem 0;
+}
+
+/* スマホ版: 縦型アプリ配置 */
+body.device-mobile .game-table {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+body.device-mobile .opponents-area {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
+}
+
+body.device-mobile .opponent-card {
+    min-width: unset;
+    padding: 0.5rem;
+}
+
+body.device-mobile .field-area {
+    padding: 1rem;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* フローティング・アクションボタン (被りを防ぐための調整) */
+.floating-action-container {
+    position: fixed;
+    bottom: 220px; /* 手札より少し上に配置 */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-action-container:not(.hidden) {
+    display: flex;
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-floating {
+    pointer-events: auto;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+    background: linear-gradient(135deg, var(--success), #059669);
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.btn-floating:not(:disabled) {
+    animation: btnGlow 2s infinite;
+}
+
+@keyframes btnGlow {
+    0%, 100% { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 10px 40px rgba(16, 185, 129, 0.6), 0 0 40px rgba(16, 185, 129, 0.4); }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    70% { transform: translateX(-50%) scale(1.1); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@media (max-width: 768px) {
+    .floating-action-container {
+        bottom: 180px;
+    }
+    .btn-floating {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+    .hand-cards {
+        height: 140px;
+        bottom: 10px;
+    }
+    .playing-card {
+        width: 70px;
+        height: 110px;
+    }
+}
+
+/* 扇状配置のための絶対的な固定 */
+.hand-cards {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90vw;
+    z-index: 150;
+    pointer-events: none; /* コンテナ自体はクリックをスルーしてカードのみに */
+}
+
+.playing-card {
+    pointer-events: auto; /* カードはクリック可能に */
+}
